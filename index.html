@@ -36,6 +36,15 @@
       -webkit-text-size-adjust: 100%;
     }
 
+    .snowfall {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
     button, input, textarea, select { font: inherit; }
     button, select { cursor: pointer; }
     button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible,
@@ -56,7 +65,7 @@
     .chimney { position: absolute; top: -15px; left: 19%; width: 35px; height: 25px; border-top: 5px solid var(--paper); border-radius: 3px; background: #a84d40; }
     .roof {
       position: relative;
-      padding: 22px 14% 9px;
+      padding: 22px 14% 18px;
       clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
       border-block: 6px solid var(--paper);
       background:
@@ -64,6 +73,42 @@
         linear-gradient(138deg, #31566c, #1e394f);
     }
     .roof-flourish { color: #e7c47c; margin: 0 0 9px; font-size: .78rem; line-height: 1; letter-spacing: .23em; }
+    .roof-lights {
+      position: absolute;
+      inset: auto 9% 5px;
+      display: flex;
+      pointer-events: none;
+    }
+    .roof-light-arc {
+      position: relative;
+      flex: 1;
+      height: 9px;
+      border: solid #ba9c6b9e;
+      border-width: 0 1px 1px;
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    }
+    .roof-light-arc:nth-child(2) { --arc-delay: -3s; }
+    .roof-light-arc:nth-child(3) { --arc-delay: -6s; }
+    .warm-bulb {
+      position: absolute;
+      bottom: -1px;
+      left: 24%;
+      width: clamp(2.5px, .72vw, 4px);
+      aspect-ratio: 4 / 5;
+      border-radius: 50%;
+      background: #ffe3ac;
+      box-shadow: 0 0 4px 1px #efa85058;
+      opacity: .72;
+      transform: translateX(-50%);
+      animation: warm-light 12s ease-in-out infinite;
+      animation-delay: calc(var(--arc-delay, 0s) + var(--bulb-delay, 0s));
+    }
+    .warm-bulb:nth-child(2) { --bulb-delay: -1.2s; bottom: -2px; left: 50%; }
+    .warm-bulb:nth-child(3) { --bulb-delay: -2.5s; left: 76%; }
+    @keyframes warm-light {
+      0%, 11%, 100% { opacity: .08; }
+      47%, 56% { opacity: .91; }
+    }
     .facade { width: 87%; margin: auto; border-inline: 5px solid var(--paper); background: #f5e8c4; }
     .floor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2vw, 15px); }
     .facade .floor {
@@ -124,11 +169,112 @@
     }
     .sign { padding: 4px 15px; border: 1px solid #73502d; outline: 1px solid #f5dcaa; color: #6d352a; background: #edcd85; font-size: .71rem; letter-spacing: .14em; text-transform: uppercase; }
     .door { display: grid; place-items: center; width: 38px; height: 36px; border: 2px solid #ffeac4; border-radius: 19px 19px 0 0; background: var(--forest); color: #f1ce85; }
-    .snow { height: 7px; border-radius: 50%; background: var(--paper); }
+    .snowbank {
+      position: relative;
+      height: clamp(28px, 8.5vw, 44px);
+      margin: -9px auto 0;
+      pointer-events: none;
+    }
+    .snowbank::before, .snowbank::after, .snowbank-drift {
+      position: absolute;
+      content: "";
+    }
+    .snowbank::before {
+      inset: 36% 0 -15%;
+      background: radial-gradient(ellipse, #42647e52, #58788e26 52%, transparent 73%);
+    }
+    .snowbank-drift {
+      background:
+        radial-gradient(ellipse at 38% 10%, #fff 4%, #fff0 57%),
+        radial-gradient(ellipse at 78% 45%, #e4eef5b3, transparent 55%),
+        linear-gradient(165deg, #fffefa 8%, #f0f6fa 51%, #b9cedd 100%);
+    }
+    .snowbank-drift:first-child {
+      inset: 1% 39% 17% 2%;
+      border-radius: 27% 58% 39% 25% / 75% 63% 37% 25%;
+    }
+    .snowbank-drift:last-child {
+      inset: 14% 1% 15% 45%;
+      border-radius: 56% 32% 26% 36% / 66% 79% 21% 34%;
+    }
+    .snowbank::after {
+      inset: 33% 1% 3%;
+      border-radius: 38% 49% 43% 37% / 70% 77% 23% 30%;
+      background:
+        radial-gradient(ellipse at 37% 13%, #fff 2%, transparent 56%),
+        radial-gradient(ellipse at 76% 20%, #f6fbff 9%, transparent 51%),
+        linear-gradient(175deg, #f2f7fa 28%, #e1ebf2 64%, #bacddc 100%);
+    }
+    .wood-fence {
+      position: absolute;
+      inset: auto 3% clamp(7px, 2vw, 13px);
+      height: clamp(24px, 6.5vw, 35px);
+      pointer-events: none;
+    }
+    .fence-panel {
+      position: absolute;
+      bottom: 0;
+      width: 40%;
+      height: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      isolation: isolate;
+    }
+    .fence-left { left: 0; }
+    .fence-right { right: 0; }
+    .fence-side { width: 13%; height: 84%; filter: brightness(.88); }
+    .fence-side.fence-left { transform: skewY(-21deg); transform-origin: left bottom; }
+    .fence-side.fence-right { transform: skewY(21deg); transform-origin: right bottom; }
+    .fence-panel::before, .fence-panel::after {
+      position: absolute;
+      inset: auto 1px 20%;
+      height: 12%;
+      border-radius: 2px;
+      background: linear-gradient(#a97f5d, #795238);
+      content: "";
+    }
+    .fence-panel::before {
+      bottom: 53%;
+      background:
+        linear-gradient(90deg, #edf4f9 38%, #edf4f900 67%, #edf4f9 85%) top / 100% 1px no-repeat,
+        linear-gradient(#ad8665, #81593f);
+    }
+    .fence-panel span {
+      position: relative;
+      z-index: 1;
+      width: clamp(5px, 1.45vw, 8px);
+      height: 100%;
+      border-radius: 45% 40% 1px 1px / 11% 14% 1px 1px;
+      background:
+        repeating-linear-gradient(87deg, #f3d2ad22 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #825638, #bf9874 56%, #916749);
+    }
+    .fence-panel span:nth-child(even) { height: 89%; }
+    .fence-panel span:last-child { height: 100%; }
+    .fence-panel span::before {
+      position: absolute;
+      inset: -1px -1px auto;
+      height: 5px;
+      border-radius: 57% 55% 38% 28% / 72% 67% 42% 33%;
+      background: linear-gradient(148deg, #fffefa 25%, #d4e4ef 100%);
+      content: "";
+    }
     .countdown {
-      width: min(100%, 390px); margin: 16px auto 0; padding: 11px 12px;
+      position: relative;
+      width: min(100%, 390px); margin: 24px auto 0; padding: 16px 12px 11px;
       border: 1px solid #304c633f; border-radius: 10px;
       background: var(--paper); font-family: var(--ui);
+    }
+    .countdown-snow {
+      position: absolute;
+      inset: -14px -4px auto;
+      height: 22px;
+      margin: 0;
+    }
+    .countdown-snow::after {
+      inset: 36% 1% 3%;
+      border-radius: 29% 41% 17% 24% / 63% 63% 37% 37%;
     }
     .countdown-title { margin: 0 0 8px; font-size: .8rem; font-weight: 650; }
     .countdown-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 2vw, 10px); align-items: start; }
@@ -160,7 +306,7 @@
       .chimney { top: -12px; width: 29px; height: 22px; }
       .moon { top: -14px; width: 23px; height: 23px; }
       .roof {
-        padding: 12px 11% 10px;
+        padding: 12px 11% 18px;
         clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
         border-block-width: 5px;
       }
@@ -177,18 +323,156 @@
     }
 
     .action { min-height: 40px; padding: 8px 13px; border: 1px solid #566d7b; border-radius: 6px; color: var(--ink); background: var(--paper); font: 600 .88rem var(--ui); }
+    .masthead .music-toggle { margin-top: 12px; border-radius: 999px; }
+    .note-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(6px, 2.4vw, 14px);
+      width: min(100%, 255px);
+      margin-inline: auto;
+      padding-top: 5px;
+    }
+    .note-return { position: relative; }
+    .note-return .snowbank { position: absolute; inset: -8px -2px auto; height: 13px; margin: 0; }
+    .note-return .snowbank-drift:first-child::after {
+      position: absolute;
+      top: 49%;
+      left: 0;
+      width: 15px;
+      height: 16px;
+      border-radius: 70% 25% 70% 55% / 35% 30% 73% 68%;
+      background: linear-gradient(128deg, #fafdff 18%, #e9f2f7 59%, #b9cddc 100%);
+      box-shadow: -1px 2px 3px #42647e30;
+      content: "";
+    }
+    .note-ornament {
+      --bauble-light: #e49982;
+      --bauble-dark: #9c433a;
+      position: relative;
+      justify-self: center;
+      width: min(100%, 49px);
+      height: 40px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .note-ornament-gold {
+      --bauble-light: #ffe39b;
+      --bauble-dark: #ad761f;
+      transform: scaleX(-1);
+    }
+    .note-ornament::before {
+      position: absolute;
+      inset: 1px 0 auto;
+      height: 18px;
+      background: linear-gradient(172deg, #8cb59a, #355f4c 62%, #254c42);
+      clip-path: polygon(0 45%, 22% 37%, 12% 8%, 42% 30%, 34% 0, 59% 34%, 63% 8%, 78% 42%, 91% 29%, 100% 49%, 87% 66%, 77% 63%, 62% 96%, 58% 70%, 32% 100%, 41% 66%, 13% 83%, 23% 57%);
+      transform: rotate(9deg);
+      content: "";
+    }
+    .note-bauble {
+      position: absolute;
+      top: 19px;
+      left: calc(57% - 8px);
+      width: 16px;
+      height: 17px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 35% 28%, #fff9d8ba 0 6%, transparent 39%),
+        linear-gradient(174deg, transparent 48%, #ffe4a9 50% 56%, transparent 58%),
+        radial-gradient(ellipse at 37% 22%, var(--bauble-light), var(--bauble-dark) 85%);
+      box-shadow: 0 2px 4px #382e2b30;
+    }
+    .note-bauble::before {
+      position: absolute;
+      inset: -4px 5px auto;
+      height: 5px;
+      border-radius: 2px 2px 0 0;
+      background: linear-gradient(90deg, #9b7638, #f0cd7f, #916b35);
+      content: "";
+    }
+    .note-bauble::after { position: absolute; top: -8px; left: 7px; height: 5px; width: 1px; background: #9b7638; content: ""; }
     dialog {
-      width: min(calc(100% - 26px), 490px); max-height: calc(100% - 26px);
-      padding: clamp(19px, 5vw, 30px); border: 1px solid #be9b67; border-radius: 14px;
+      --note-max-height: calc(100dvh - 26px);
+      width: min(calc(100% - 26px), 490px); max-height: var(--note-max-height);
+      padding: 0; border: 1px solid #be9b67; border-radius: 14px;
       color: var(--ink); background: var(--paper); box-shadow: 0 20px 65px #122e4d50;
-      scrollbar-gutter: stable;
-      overflow-x: hidden; overflow-y: auto;
+      overflow: hidden;
     }
     dialog[open] { animation: enter .25s ease-out; }
     dialog::backdrop { background: #20394ed1; }
     @keyframes enter { from { opacity: 0; transform: translateY(9px) scale(.985); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-    .note-date { margin: 0 0 8px; color: var(--wine); font: 700 .72rem var(--ui); letter-spacing: .15em; text-transform: uppercase; }
+    .note-content {
+      isolation: isolate;
+      max-height: calc(var(--note-max-height) - 2px);
+      padding: 11px clamp(19px, 5vw, 30px) clamp(19px, 5vw, 30px);
+      scrollbar-gutter: stable;
+      overflow-x: hidden; overflow-y: auto;
+    }
+    .note-snowfall { position: absolute; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .snowfall { display: none; }
+    }
+    .note-lights { display: flex; margin: 0 -2px 12px; }
+    .light-arc {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      border: solid #526b55;
+      border-width: 0 1px 1px;
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    }
+    .light-arc i {
+      --bulb: #e68d53;
+      position: absolute;
+      top: 13px;
+      width: 6px;
+      height: 9px;
+      border-radius: 48% 48% 55% 55%;
+      background: radial-gradient(circle at 38% 60%, #fffbe9 4%, var(--bulb) 58%);
+      box-shadow: 0 2px 5px 1px var(--bulb);
+      transform: translateX(-50%);
+    }
+    .light-arc i::before {
+      position: absolute;
+      inset: 0 1px auto;
+      height: 3px;
+      border-radius: 1px;
+      background: #425a49;
+      content: "";
+    }
+    .light-arc i:nth-child(1) { --bulb: #eb8a75; left: 16%; top: 10px; transform: translateX(-50%) rotate(21deg); }
+    .light-arc i:nth-child(2) { --bulb: #e9ba54; left: 33%; }
+    .light-arc i:nth-child(3) { --bulb: #87b886; left: 50%; top: 15px; }
+    .light-arc i:nth-child(4) { --bulb: #89bfc7; left: 67%; }
+    .light-arc i:nth-child(5) { left: 84%; top: 10px; transform: translateX(-50%) rotate(-21deg); }
+    .light-arc:nth-child(2) i:nth-child(odd) { --bulb: #e9ba54; }
+    .note-date-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
+    .note-date { margin: 0; color: var(--wine); font: 700 .72rem var(--ui); letter-spacing: .15em; text-transform: uppercase; }
+    .note-holly { position: relative; flex: none; width: 36px; height: 19px; pointer-events: none; }
+    .note-holly::before, .note-holly::after {
+      position: absolute;
+      top: 3px;
+      width: 20px;
+      height: 10px;
+      border-radius: 90% 15% 85% 15%;
+      background: linear-gradient(155deg, #95b58b, #578767 48%, #b0c394 50%, #37604b 57%);
+      content: "";
+    }
+    .note-holly::before { left: 0; transform: rotate(42deg); }
+    .note-holly::after { right: 0; transform: rotate(5deg); }
+    .note-holly span {
+      position: absolute;
+      z-index: 1;
+      top: 7px;
+      left: 13px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 27%, #f7a08a, #b34b41 65%);
+      box-shadow: 5px 1px #a6443d, 2px 5px #c36757;
+    }
     dialog h2 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: normal; line-height: 1.08; letter-spacing: -.025em; }
     .note-body { margin: 13px 0 17px; font-size: 1.03rem; line-height: 1.53; }
     .note-body > :first-child { margin-top: 0; }
@@ -255,7 +539,8 @@
     .coupon-back span { font: .96rem/1.45 var(--body); }
     .coupon-back small { color: #446d61; font: 700 .7rem var(--ui); letter-spacing: .13em; text-transform: uppercase; }
     @media (max-width: 540px) {
-      dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); padding: 20px 17px; }
+      dialog { --note-max-height: calc(100dvh - 20px); width: calc(100% - 20px); }
+      .note-content { padding-inline: 17px; padding-bottom: 20px; }
       .note-body { overflow-x: clip; }
       .coupon-card, .coupon-inner { min-height: 270px; }
       .coupon-face { padding: 20px; }
@@ -272,10 +557,12 @@
   </style>
 </head>
 <body>
+  <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
   <main>
     <header class="masthead">
       <h1>Diciembre a su lado</h1>
       <p class="intro" id="greeting">Le hice una casita. Cada día se enciende una ventana para usted.</p>
+      <button class="action music-toggle" type="button" hidden>♫ Activar música</button>
     </header>
 
     <div class="house" role="group" aria-label="Ventanas del calendario">
@@ -284,15 +571,37 @@
       <div class="roof">
         <div class="roof-flourish" aria-hidden="true">✦ · ✦ · ✦</div>
         <div class="floor"></div>
+        <div class="roof-lights" aria-hidden="true">
+          <span class="roof-light-arc"><span class="warm-bulb"></span><span class="warm-bulb"></span><span class="warm-bulb"></span></span>
+          <span class="roof-light-arc"><span class="warm-bulb"></span><span class="warm-bulb"></span><span class="warm-bulb"></span></span>
+          <span class="roof-light-arc"><span class="warm-bulb"></span><span class="warm-bulb"></span><span class="warm-bulb"></span></span>
+        </div>
       </div>
       <div class="facade"><div class="floor"></div><div class="floor"></div></div>
       <div class="base" aria-hidden="true">
         <span class="sign">Feliz Navidad</span>
         <span class="door">♥</span>
       </div>
-      <div class="snow" aria-hidden="true"></div>
+      <div class="snowbank" aria-hidden="true">
+        <span class="snowbank-drift"></span>
+        <span class="snowbank-drift"></span>
+      </div>
+      <div class="wood-fence" aria-hidden="true">
+        <div class="fence-panel fence-side fence-left"><span></span><span></span><span></span><span></span></div>
+        <div class="fence-panel fence-side fence-right"><span></span><span></span><span></span><span></span></div>
+        <div class="fence-panel fence-left">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="fence-panel fence-right">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
     </div>
   <div class="countdown" id="countdown" role="timer" aria-labelledby="countdown-title" hidden>
+    <div class="snowbank countdown-snow" aria-hidden="true">
+      <span class="snowbank-drift"></span>
+      <span class="snowbank-drift"></span>
+    </div>
     <p class="countdown-title" id="countdown-title"></p>
     <div class="countdown-parts">
       <span class="countdown-part"><span class="countdown-value"></span> días</span>
@@ -306,10 +615,29 @@
   </main>
 
   <dialog id="note" aria-labelledby="note-title">
-    <p class="note-date" id="note-date"></p>
-    <h2 id="note-title"></h2>
-    <div class="note-body" id="note-body"></div>
-    <form method="dialog"><button class="action" autofocus>Volver a la casita</button></form>
+    <canvas class="snowfall note-snowfall" aria-hidden="true"></canvas>
+    <div class="note-content">
+      <div class="note-lights" aria-hidden="true">
+        <span class="light-arc"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="light-arc"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="light-arc"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="light-arc"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="note-date-row">
+        <p class="note-date" id="note-date"></p>
+        <span class="note-holly" aria-hidden="true"><span></span></span>
+      </div>
+      <h2 id="note-title"></h2>
+      <div class="note-body" id="note-body"></div>
+      <form class="note-actions" method="dialog">
+        <span class="note-ornament" aria-hidden="true"><span class="note-bauble"></span></span>
+        <button class="action note-return" autofocus>
+          <span class="snowbank" aria-hidden="true"><span class="snowbank-drift"></span><span class="snowbank-drift"></span></span>
+          Volver a la casita
+        </button>
+        <span class="note-ornament note-ornament-gold" aria-hidden="true"><span class="note-bauble"></span></span>
+      </form>
+    </div>
   </dialog>
 
 
@@ -350,6 +678,7 @@
       Object.entries(defaults).map(([day, entry]) => [day, { ...entry, ...data.entries?.[day] }])
     );
     const note = byId("note");
+    const noteContent = note.querySelector(".note-content");
     const floors = Array.from(document.querySelectorAll(".floor"));
     const status = byId("house-status");
     const countdown = byId("countdown");
@@ -666,6 +995,7 @@
       if (day === 17) appendPlaylist(body, entry.songs);
 
       note.showModal();
+      noteContent.scrollTop = 0;
     }
 
     note.addEventListener("close", () => byId("note-body").replaceChildren());
@@ -673,6 +1003,252 @@
     document.addEventListener("visibilitychange", () => updateCalendar());
     window.addEventListener("pageshow", () => updateCalendar());
     tick();
+  </script>
+  <script>
+    "use strict";
+
+    (() => {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+
+      const musicButtons = document.querySelectorAll(".music-toggle");
+      let context;
+      let volume;
+      let muted = false;
+
+      function makeCarol() {
+        // Jingle Bells. Cada compás tiene ocho corcheas. Las parejas indican nota MIDI y duración.
+        const melody = [
+          [[76, 2], [76, 2], [76, 4]], [[76, 2], [76, 2], [76, 4]],
+          [[76, 2], [79, 2], [72, 2], [74, 2]], [[76, 8]],
+          [[77, 2], [77, 2], [77, 2], [77, 2]], [[77, 2], [76, 2], [76, 2], [76, 1], [76, 1]],
+          [[76, 2], [74, 2], [74, 2], [76, 2]], [[74, 4], [79, 4]],
+          [[76, 2], [76, 2], [76, 4]], [[76, 2], [76, 2], [76, 4]],
+          [[76, 2], [79, 2], [72, 2], [74, 2]], [[76, 8]],
+          [[77, 2], [77, 2], [77, 2], [77, 2]], [[77, 2], [76, 2], [76, 2], [76, 1], [76, 1]],
+          [[79, 2], [79, 2], [77, 2], [74, 2]], [[72, 8]]
+        ];
+        const chords = [60, 60, 60, 60, 65, 60, 67, 67, 60, 60, 60, 60, 65, 60, 67, 60];
+        const sampleRate = 22050;
+        const step = Math.round(sampleRate * 60 / 144 / 2);
+        const buffer = context.createBuffer(1, melody.length * 8 * step, sampleRate);
+        const samples = buffer.getChannelData(0);
+
+        function addNote(note, start, length, level, pulse = false) {
+          const frequency = 440 * 2 ** ((note - 69) / 12);
+          const duration = Math.round(length * step);
+          const offset = start * step;
+          for (let i = 0; i < duration; i++) {
+            const phase = (i * frequency / sampleRate) % 1;
+            const wave = pulse ? (phase < .25 ? .75 : -.25) : 1 - 4 * Math.abs(phase - .5);
+            const envelope = Math.min(1, i / 100, (duration - i) / 440) * (1 - .55 * i / duration);
+            samples[offset + i] += level * wave * envelope;
+          }
+        }
+
+        melody.forEach((bar, index) => {
+          const start = index * 8;
+          let position = start;
+          for (const [note, length] of bar) {
+            addNote(note, position, length * .92, .21, true);
+            position += length;
+          }
+
+          const root = chords[index];
+          addNote(root - 12, start, 4, .14);
+          addNote(root - 17, start + 4, 4, .12);
+          [0, 7, 4, 7, 0, 7, 4, 12].forEach((interval, beat) => {
+            addNote(root + interval, start + beat, .85, .055, true);
+          });
+        });
+        return buffer;
+      }
+
+      function updateMusicButtons() {
+        const playing = context?.state === "running" && !muted;
+        for (const button of musicButtons) {
+          button.textContent = playing ? "♫ Silenciar música" : "♫ Activar música";
+        }
+      }
+
+      function playMusic() {
+        if (muted) return;
+        if (!context) {
+          context = new AudioContext();
+          volume = context.createGain();
+          volume.gain.value = .65;
+          volume.connect(context.destination);
+
+          // El bucle sigue en el motor de audio aunque se abra o cierre una sorpresa.
+          const source = context.createBufferSource();
+          source.buffer = makeCarol();
+          source.loop = true;
+          source.connect(volume);
+          source.start();
+          context.addEventListener("statechange", updateMusicButtons);
+        }
+        if (context.state !== "running") context.resume().catch(updateMusicButtons);
+        updateMusicButtons();
+      }
+
+      for (const button of musicButtons) {
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          muted = context?.state === "running" && !muted;
+          if (volume) volume.gain.setTargetAtTime(muted ? 0 : .65, context.currentTime, .015);
+          playMusic();
+          updateMusicButtons();
+        });
+      }
+
+      document.addEventListener("click", event => {
+        if (!event.target.closest(".music-toggle")) playMusic();
+      }, { capture: true });
+      document.addEventListener("visibilitychange", () => {
+        if (context && !document.hidden) playMusic();
+      });
+    })();
+  </script>
+  <script>
+    "use strict";
+
+    (() => {
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const random = (min, max) => min + Math.random() * (max - min);
+      const flake = new Path2D();
+      for (let arm = 0; arm < 6; arm++) {
+        const angle = arm * Math.PI / 3;
+        const x = Math.cos(angle);
+        const y = Math.sin(angle);
+        flake.moveTo(0, 0);
+        flake.lineTo(x, y);
+        flake.moveTo(.53 * x, .53 * y);
+        flake.lineTo(.77 * x - .23 * y, .77 * y + .23 * x);
+        flake.moveTo(.53 * x, .53 * y);
+        flake.lineTo(.77 * x + .23 * y, .77 * y - .23 * x);
+      }
+
+      function startSnowfall(canvas) {
+        const snow = canvas.getContext("2d");
+        if (!snow) return;
+
+        const insideNote = canvas.classList.contains("note-snowfall");
+        const particles = [];
+        const edge = 12;
+        let width = 0;
+        let height = 0;
+        let frame;
+        let previous;
+        let wind = 0;
+        let targetWind = random(-18, 18);
+        let gustIn = random(3, 6);
+
+        function resizeSnow() {
+          const newWidth = canvas.clientWidth;
+          const newHeight = canvas.clientHeight;
+          if (!newWidth || !newHeight) return;
+          const scale = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(newWidth * scale);
+          canvas.height = Math.round(newHeight * scale);
+          snow.setTransform(scale, 0, 0, scale, 0, 0);
+          for (const particle of particles) {
+            particle.x *= newWidth / width;
+            particle.y *= newHeight / height;
+          }
+          width = newWidth;
+          height = newHeight;
+
+          const area = width * height;
+          const count = insideNote
+            ? Math.max(23, Math.min(55, Math.round(area / 9000)))
+            : Math.max(32, Math.min(100, Math.round(area / 13500)));
+          if (particles.length > count) particles.length = count;
+          while (particles.length < count) {
+            const crystal = particles.length % 5 === 0;
+            particles.push({
+              crystal,
+              x: random(0, width),
+              y: random(0, height),
+              size: crystal ? random(3.5, 6.5) : random(.8, 2.6),
+              fall: random(12, 35),
+              sway: random(3, 9),
+              drift: random(.55, 1.45),
+              phase: random(0, Math.PI * 2),
+              spin: random(-.32, .32),
+              angle: random(0, Math.PI * 2),
+              opacity: random(.45, .9)
+            });
+          }
+        }
+
+        function drawSnow(now) {
+          const delta = Math.min(.05, (now - (previous ?? now)) / 1000);
+          previous = now;
+          gustIn -= delta;
+          if (gustIn <= 0) {
+            targetWind = random(-23, 23);
+            gustIn = random(3, 7);
+          }
+          wind += (targetWind - wind) * delta * .65;
+
+          snow.clearRect(0, 0, width, height);
+          snow.fillStyle = insideNote ? "#f6fbff" : "#fffdf6";
+          snow.strokeStyle = "#fffdf6";
+          snow.lineCap = "round";
+          for (const particle of particles) {
+            particle.phase += delta * .85;
+            particle.y += particle.fall * delta;
+            particle.x += (wind * particle.drift + Math.sin(particle.phase) * particle.sway) * delta;
+            if (particle.y > height + edge) {
+              particle.y = -edge;
+              particle.x = random(0, width);
+            }
+            if (particle.x > width + edge) particle.x = -edge;
+            if (particle.x < -edge) particle.x = width + edge;
+
+            snow.globalAlpha = particle.opacity;
+            if (particle.crystal) {
+              particle.angle += particle.spin * delta;
+              snow.save();
+              snow.translate(particle.x, particle.y);
+              snow.rotate(particle.angle);
+              snow.scale(particle.size, particle.size);
+              snow.lineWidth = 1 / particle.size;
+              snow.shadowColor = "#2b435977";
+              snow.shadowBlur = 2;
+              snow.stroke(flake);
+              snow.restore();
+            } else {
+              snow.shadowColor = "#3c668477";
+              snow.shadowBlur = insideNote ? 2 : 0;
+              snow.beginPath();
+              snow.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+              snow.fill();
+            }
+          }
+          frame = requestAnimationFrame(drawSnow);
+        }
+
+        function updateSnowfall() {
+          if (reducedMotion.matches || document.hidden || !canvas.clientWidth) {
+            cancelAnimationFrame(frame);
+            frame = undefined;
+            previous = undefined;
+            return;
+          }
+          resizeSnow();
+          if (frame === undefined) frame = requestAnimationFrame(drawSnow);
+        }
+
+        window.addEventListener("resize", updateSnowfall);
+        if (insideNote) new ResizeObserver(updateSnowfall).observe(canvas);
+        document.addEventListener("visibilitychange", updateSnowfall);
+        reducedMotion.addEventListener("change", updateSnowfall);
+        updateSnowfall();
+      }
+
+      document.querySelectorAll(".snowfall").forEach(startSnowfall);
+    })();
   </script>
 </body>
 </html>
